@@ -105,7 +105,7 @@ export default function AboutPage() {
                   rezervace kliniky (URL nedodána), analytika (nic se neměří), vyhledávání (jen lokální obsah prototypu).
                 </li>
                 <li>
-                  <strong>Fotografie a logo:</strong> nahrazeny označenými zástupnými plochami a textovým logotypem.
+                  <strong>Fotografie:</strong> nahrazeny označenými zástupnými plochami. Logo je ze schváleného podkladu Redcord.
                 </li>
               </ul>
             </div>
