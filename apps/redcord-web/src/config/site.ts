@@ -29,8 +29,8 @@ export const site = {
   /** Review mode shows prototype banners and reviewer notes. Always on outside production. */
   reviewMode: env !== "production",
   logo: {
-    /** No approved logo master supplied: the header uses a text wordmark placeholder. */
-    approvedAsset: false,
+    /** Approved master (Redcord_CMYK_100mm / Redcord_white_100mm) drawn by components/Wordmark.tsx. */
+    approvedAsset: true,
   },
   features: {
     /** Invented sessions to demonstrate the calendar UI; never in production. */
