@@ -2,6 +2,7 @@
   "$comment": "Every image position on the site. Owners assign harvested/supplied photos to these ids in the review sheet. minWidth = pixels needed to look sharp at the largest rendered size.",
   "slots": [
     { "id": "home-hero", "page": "/", "brief": "Hlavní foto: fyzioterapeut s klientem na instalaci Redcord Workstation, reálné pracoviště.", "ratio": "21/9", "minWidth": 2400 },
+    { "id": "home-hero-2", "page": "/", "brief": "Druhá fotka hlavního pásu (střídá se s první): terapie nebo trénink v systému Redcord.", "ratio": "21/9", "minWidth": 2400 },
     { "id": "home-audience-klinika", "page": "/", "brief": "Fyzioterapeut při terapii na Redcord Workstation.", "ratio": "3/4", "minWidth": 900 },
     { "id": "home-audience-trener", "page": "/", "brief": "Trenér a sportovec při funkčním tréninku v lanech.", "ratio": "3/4", "minWidth": 900 },
     { "id": "home-audience-jednotlivec", "page": "/", "brief": "Jednotlivec cvičí s přenosnou sestavou doma.", "ratio": "3/4", "minWidth": 900 },

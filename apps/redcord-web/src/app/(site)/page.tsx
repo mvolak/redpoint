@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { referenceClinic } from "@redcord/content";
+import { referenceClinic, resolveMedia } from "@redcord/content";
 import {
   ArrowLink,
   ButtonLink,
@@ -15,6 +15,7 @@ import {
   Stat,
 } from "@redcord/ui";
 import { ContactRouting, ReviewOnly, SessionCard, SourceBadge } from "@/components/blocks";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Media } from "@/components/Media";
 import { homeCopy as c } from "@/content/copy";
 import { site } from "@/config/site";
@@ -34,10 +35,15 @@ export default function HomePage() {
       {/* 2 · Hero — inset rounded panel */}
       <div className="px-3 pt-3 md:px-5 md:pt-5">
         <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-hero bg-ink text-white">
-          <div className="absolute inset-0">
-            <Media slot="home-hero" fill tone="dark" compact priority sizes="100vw" />
-            <div className="absolute inset-0 bg-black/45" />
-          </div>
+          <HeroSlideshow
+            slides={[
+              <Media key="1" slot="home-hero" fill tone="dark" compact priority sizes="100vw" />,
+              // Second photo only when one is assigned for this publish mode.
+              ...(resolveMedia("home-hero-2", site.env)?.asset
+                ? [<Media key="2" slot="home-hero-2" fill tone="dark" compact sizes="100vw" />]
+                : []),
+            ]}
+          >
           <Container className="relative grid min-h-[34rem] gap-10 py-14 md:py-20 lg:min-h-[40rem] lg:grid-cols-[1.6fr_1fr] lg:items-end">
             <div className="max-w-3xl self-center">
               <h1 id="hero-title" className="text-display font-bold">
@@ -70,10 +76,11 @@ export default function HomePage() {
             </div>
           </Container>
           {site.reviewMode && (
-            <p className="relative px-6 pb-4 text-xs text-white/60 md:px-12">
+            <p className="relative px-6 pb-4 pr-16 text-xs text-white/60 md:px-12 md:pr-16">
               Pozadí: místo pro schválenou fotografii nebo ztlumené video s ovládáním pauzy. Čísla (150+, 200+) ze stávajícího webu jsou skrytá — nejsou ověřená a navzájem si odporují.
             </p>
           )}
+          </HeroSlideshow>
         </section>
       </div>
 

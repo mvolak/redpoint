@@ -116,12 +116,14 @@
   },
   "slots": {
     "about-team": "mgr-alice-hamackova",
-    "home-audience-klinika": "neurac-vybaveni",
+    "home-hero": "neurac-vybaveni",
     "product-workstation-professional": "neurac-vybaveni",
     "home-audience-trener": "slider-2",
     "edu-active": "slider-0",
-    "home-clinic": "sal-kliniky-redcord",
+    "home-hero-2": "sal-kliniky-redcord",
     "edu-neurac": "ukazka-vysetreni-kurz",
-    "edu-workshop": "kurz-ucebna"
+    "home-audience-klinika": "ukazka-vysetreni-kurz",
+    "edu-workshop": "kurz-ucebna",
+    "home-clinic": "kurz-ucebna"
   }
 }
