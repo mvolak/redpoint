@@ -1,5 +1,5 @@
 import type { Department, DownloadDoc, Metric, Practitioner, SafetyTopic, Testimonial } from "../types";
-import { src } from "./sources";
+import { fromRedcordCom, src } from "./sources";
 
 const KONTAKT = src("/kontakt/", "pending", "Ověřit aktuálnost osob, telefonů a e-mailů.");
 
@@ -113,7 +113,10 @@ export const downloads: DownloadDoc[] = [
   },
 ];
 
-/** Safety hub topics. Bodies intentionally empty: owners must supply approved safety material. */
+/**
+ * Safety hub topics. Bodies come only from the manufacturer (redcord.com/safety), rewritten in Czech;
+ * empty bodies mean the owner must supply the material.
+ */
 export const safetyTopics: SafetyTopic[] = [
   {
     slug: "bezpecnostni-oznameni",
@@ -128,19 +131,36 @@ export const safetyTopics: SafetyTopic[] = [
     slug: "technicke-kontroly",
     title: "Technické kontroly",
     summary: "Pravidelné bezpečnostně technické kontroly instalovaného vybavení.",
-    body: [],
+    body: [
+      "Před každým použitím vybavení zkontrolujte, zda není poškozené, opotřebované nebo zda správně funguje.",
+      "Bezpečnostní testy popsané v návodu k použití (IFU) provádějte alespoň jednou měsíčně, případně častěji, pokud to návod nebo podmínky používání vyžadují.",
+      "Pokud objevíte poškození, neobvyklé opotřebení nebo závadu, vybavení přestaňte používat, dokud ho neposoudí odborník a případně nevymění vadnou součást.",
+      "Pro instalované vybavení zajišťujeme bezpečnostně technické kontroly. Termín si domluvíte se servisním oddělením.",
+    ],
     downloadIds: [],
     legacyUrl: "/bezpecnost/technicke-kontroly/",
-    source: src("/bezpecnost/", "pending", "Odkaz v navigaci vrací 404 (dle zadání). Postup kontrol dodá vlastník."),
+    source: fromRedcordCom(
+      "/safety",
+      "Poslední odstavec ze stránky /bezpecnost/ na redcord.cz. Interval a rozsah kontrol prováděných AHAMA doplní vlastník.",
+    ),
   },
   {
     slug: "pece-a-udrzba",
     title: "Péče a údržba",
     summary: "Péče o lana, závěsné body a další součásti pro dlouhou životnost vybavení.",
-    body: [],
+    body: [
+      "Vybavení a příslušenství Redcord jsou navrženy a vyráběny podle evropského nařízení o zdravotnických prostředcích (MDR 2017/745). Bezpečné zůstane jen při správné péči.",
+      "Životnost zkracuje nesprávné čištění nebo skladování, rázové zatížení, zanedbaná údržba a používání k jinému účelu, než pro který je vybavení určeno.",
+      "Nepřekračujte maximální nosnost uvedenou pro dané vybavení a vyhýbejte se rázovému zatížení.",
+      "Čistěte, udržujte a skladujte vybavení podle návodu k použití (IFU). Nevhodné postupy nebo chemikálie ho mohou poškodit.",
+      "Poškozenou nebo nadměrně opotřebovanou součást přestaňte používat a vyměňte ji. Lana u Redcord Trainer a Axis lze vyměnit podle návodu k použití.",
+    ],
     downloadIds: [],
     legacyUrl: "/bezpecnost/pece-a-udrzba/",
-    source: src("/bezpecnost/", "pending", "Obsah podstránky nebyl ověřen."),
+    source: fromRedcordCom(
+      "/safety",
+      "Návody k použití (IFU) jsou na redcord.com/safety v angličtině; zda existují české verze, doplní vlastník.",
+    ),
   },
   {
     slug: "skoleni-bezpecnosti",

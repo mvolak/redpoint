@@ -31,3 +31,22 @@ export const illustrative = (
   approval: "illustrative",
   note,
 });
+
+/** Date redcord.com (manufacturer, Redcord AS) was read for this prototype. */
+export const OBSERVED_REDCORD_COM = "2026-11-30";
+
+/**
+ * Facts taken from the manufacturer's site redcord.com, rewritten in Czech in our own words
+ * (no copied text, images or code). Pending until the owner confirms them for the Czech market.
+ */
+export const fromRedcordCom = (path: string, note?: string): SourceMeta => ({
+  sourceUrl: `https://www.redcord.com${path}`,
+  observedOn: OBSERVED_REDCORD_COM,
+  approval: "pending",
+  note: [
+    "Fakta z webu výrobce redcord.com, text napsán vlastními slovy. Ověřit s vlastníkem pro český trh.",
+    note,
+  ]
+    .filter(Boolean)
+    .join(" "),
+});

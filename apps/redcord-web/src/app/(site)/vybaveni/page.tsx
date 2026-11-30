@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AUDIENCE_LABELS, type Audience } from "@redcord/content";
 import { Accordion, ButtonLink, Container, EmptyState, Section, SectionHeading, cx } from "@redcord/ui";
-import { PageIntro, ProductCard, ReviewOnly } from "@/components/blocks";
+import { PageIntro, ProductCard, ReviewOnly, SourceBadge } from "@/components/blocks";
+import { equipmentSystemCopy as sys } from "@/content/copy";
 import { site } from "@/config/site";
 import { repo } from "@/lib/content";
 
@@ -114,7 +115,21 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
         </div>
       </Section>
 
-      <Section labelledBy="faq-title">
+      <Section labelledBy="system-title">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <h2 id="system-title" className="text-section font-bold">
+            {sys.title}
+          </h2>
+          <div className="space-y-5 text-lg leading-relaxed text-muted">
+            {sys.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <SourceBadge source={sys.source} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="muted" labelledBy="faq-title">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <SectionHeading id="faq-title" title="Časté dotazy k nákupu" intro="Odpovědi doplní obchodní oddělení." />
           <Accordion

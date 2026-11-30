@@ -24,6 +24,7 @@
     { "id": "product-axis", "page": "/vybaveni/axis/", "brief": "Detail upevnění a použití Axis.", "ratio": "4/5", "minWidth": 1000 },
     { "id": "product-home-gym", "page": "/vybaveni/home-gym/", "brief": "Domácí instalace, jednotlivec při cvičení.", "ratio": "4/5", "minWidth": 1000 },
     { "id": "product-portable-gym", "page": "/vybaveni/portable-gym/", "brief": "Venkovní nebo cestovní použití přenosné sestavy.", "ratio": "4/5", "minWidth": 1000 },
-    { "id": "product-mini", "page": "/vybaveni/mini/", "brief": "Redcord Mini v použití, čisté pozadí.", "ratio": "4/5", "minWidth": 1000 }
+    { "id": "product-mini", "page": "/vybaveni/mini/", "brief": "Redcord Mini v použití, čisté pozadí.", "ratio": "4/5", "minWidth": 1000 },
+    { "id": "product-trainer", "page": "/vybaveni/trainer/", "brief": "Trainer zavěšený ze stropu, terapeut nebo trenér s klientem.", "ratio": "4/5", "minWidth": 1000 }
   ]
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createFixtureRepository, defaultFixtures, isVisible } from "./repository";
-import { deriveSessionState, formatSessionRange } from "./sessions";
+import { deriveSessionState, formatPrice, formatSessionRange } from "./sessions";
 import { searchDocs, sanitiseQuery } from "./search";
 import type { CourseSession } from "./types";
 
@@ -52,7 +52,8 @@ describe("repository", () => {
   it("never lists the 2020 programme as upcoming", () => {
     const repo = createFixtureRepository({ mode: "preview", includeIllustrative: false });
     const { upcoming, archive } = repo.listSessions({ now });
-    expect(upcoming).toHaveLength(0);
+    expect(upcoming.some((v) => v.session.id.startsWith("2020-"))).toBe(false);
+    expect(upcoming.every((v) => !v.illustrative)).toBe(true);
     expect(archive.length).toBeGreaterThan(0);
     expect(archive.every((v) => v.state === "past")).toBe(true);
   });
@@ -62,11 +63,24 @@ describe("repository", () => {
     expect(repo.listSessions({ now, location: "Ostrava" }).upcoming).toEqual([]);
   });
 
+  it("lists the announced 15. 12. 2026 webinar as upcoming in preview only", () => {
+    const preview = createFixtureRepository({ mode: "preview", includeIllustrative: false });
+    const ids = preview.listSessions({ now }).upcoming.map((v) => v.session.id);
+    expect(ids).toContain("2026-webinar-navrat-ke-sportu");
+    const prod = createFixtureRepository({ mode: "production", includeIllustrative: false });
+    expect(prod.listSessions({ now }).upcoming).toHaveLength(0);
+  });
+
+  it("shows a zero price as Zdarma", () => {
+    expect(formatPrice({ amount: 0, currency: "CZK" })).toBe("Zdarma");
+  });
+
   it("labels illustrative sessions and hides them in production", () => {
     const preview = createFixtureRepository({ mode: "preview", includeIllustrative: true });
     const up = preview.listSessions({ now }).upcoming;
-    expect(up.length).toBeGreaterThan(0);
-    expect(up.every((v) => v.illustrative)).toBe(true);
+    expect(up.some((v) => v.illustrative)).toBe(true);
+    // Everything not illustrative must come from a real (pending/approved) source.
+    expect(up.filter((v) => !v.illustrative).every((v) => v.session.source.approval !== "illustrative")).toBe(true);
     const prod = createFixtureRepository({ mode: "production", includeIllustrative: true });
     expect(prod.listSessions({ now }).upcoming).toHaveLength(0);
   });

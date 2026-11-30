@@ -1,5 +1,5 @@
 import type { CourseDefinition } from "../types";
-import { src } from "./sources";
+import { fromRedcordCom, src } from "./sources";
 
 export const courses: CourseDefinition[] = [
   {
@@ -11,10 +11,18 @@ export const courses: CourseDefinition[] = [
     eligibility:
       "Fyzioterapeuti, lékaři a profesionálové se vzděláním v anatomii, fyziologii a patologii.",
     prerequisites: [],
-    outcomes: ["Základní principy používání Redcord® cvičení v labilním prostředí."],
+    outcomes: [
+      "Základní principy používání Redcord® cvičení v labilním prostředí.",
+      "Testování Neurac, léčba a klinické uvažování.",
+      "Teorie, praktická cvičení a ověření kompetencí zakončené certifikátem kurzu.",
+    ],
     durationNote: "3 dny, 21 hodin (podle programu 2020 — ověřit).",
     downloadIds: ["letak-fyzioterapeuti"],
-    source: src("/vzdelavani/neurac/"),
+    source: src(
+      "/vzdelavani/neurac/",
+      "pending",
+      "Podmínky a délka z redcord.cz, druhý a třetí bod podle redcord.com/webinars-and-courses (30. 11. 2026). Struktura podle české verze (rozhodnutí 30. 11. 2026). Mezinárodní osnova z redcord.com je jen pro srovnání (curriculumComparison v content/copy.ts).",
+    ),
   },
   {
     slug: "neurac-2",
@@ -27,7 +35,7 @@ export const courses: CourseDefinition[] = [
     outcomes: ["Lower Body: záda, pánev, dolní končetiny.", "Upper Body: šíje, horní končetiny.", "Vibrace."],
     durationNote: "Tři dvoudenní kurzy (struktura uvedena od roku 2017 — ověřit).",
     downloadIds: ["letak-fyzioterapeuti"],
-    source: src("/vzdelavani/neurac/"),
+    source: src("/vzdelavani/neurac/", "pending", "Struktura podle české verze (rozhodnutí 30. 11. 2026). Mezinárodní osnova z redcord.com je jen pro srovnání (curriculumComparison v content/copy.ts)."),
   },
   {
     slug: "neurac-3",
@@ -43,10 +51,18 @@ export const courses: CourseDefinition[] = [
       "Prokazatelný přístup a aktivní práce s Redcord Stimula",
       "Znalost anglického jazyka",
     ],
-    outcomes: [],
+    outcomes: [
+      "Přizpůsobení testování a léčby individuálním potřebám pacienta.",
+      "Teorie, praktická cvičení a ověření kompetencí zakončené certifikátem kurzu.",
+      "Po absolvování celé terapeutické cesty je možné složit praktickou zkoušku Certified Neurac Practitioner (CNP).",
+    ],
     durationNote: "3 dny, 21 hodin (podle programu 2020 — ověřit).",
     downloadIds: ["letak-neurac-3"],
-    source: src("/vzdelavani/neurac/"),
+    source: src(
+      "/vzdelavani/neurac/",
+      "pending",
+      "Podmínky z redcord.cz, náplň a navazující zkouška CNP podle redcord.com/webinars-and-courses (30. 11. 2026).",
+    ),
   },
   {
     slug: "active-intro",
@@ -63,7 +79,11 @@ export const courses: CourseDefinition[] = [
     ],
     durationNote: "Dvoudenní kurz.",
     downloadIds: ["letak-treneri"],
-    source: src("/vzdelavani/vzdelavani/"),
+    source: src(
+      "/vzdelavani/vzdelavani/",
+      "pending",
+      "Česká verze zůstává Redcord Active (rozhodnutí 30. 11. 2026). Na redcord.com odpovídá cestě NEURAC Exercise; srovnání viz curriculumComparison v content/copy.ts.",
+    ),
   },
   {
     slug: "active-advanced",
@@ -130,5 +150,21 @@ export const courses: CourseDefinition[] = [
     outcomes: [],
     downloadIds: [],
     source: src("/vzdelavani/vzdelavaci-program/", "pending", "Workshop uveden pouze v programu 2020."),
+  },
+  {
+    slug: "webinar-navrat-ke-sportu",
+    title: "Webinář: Jsou sportovci připraveni na návrat ke sportu? Testování Neurac",
+    pathway: "workshop",
+    level: "Webinář zdarma · online · 1 hodina",
+    audiences: ["klinika", "trener"],
+    eligibility:
+      "Fyzioterapeuti, specialisté sportovní rehabilitace, kondiční trenéři a lékaři sportovní medicíny. Vybavení Redcord není potřeba.",
+    prerequisites: [],
+    outcomes: ["Testování Neurac při rozhodování o návratu sportovce ke sportu."],
+    downloadIds: [],
+    source: fromRedcordCom(
+      "/webinars-and-courses",
+      "Uveden v nadcházejících akcích redcord.com; lektorka PhDr. Mgr. Alice Hamáčková Pernicová. Stejný webinář je na webu Redpoint.",
+    ),
   },
 ];

@@ -42,6 +42,26 @@ Stav k 24. 11. 2026. Původně připraveno pro schůzku s majitelem 2. 11. 2026.
 - U jednoho záznamu terapeuta je zapomenutý štítek „SCHOVÁNO“ (skryto). Skryté záznamy se nesmějí nikdy znovu zveřejnit.
 - Letáky Neurac 1 a Neurac 2 sdílejí jedno PDF z roku 2019.
 
+## Manufacturer facts from redcord.com (30 Nov 2026)
+
+Fakta z webu výrobce (Redcord AS) jsme přepsali do češtiny vlastními slovy. Nepřevzali jsme žádný text, obrázky ani kód. Každý takový záznam používá `fromRedcordCom()` (schválení `pending`, zdrojová URL na redcord.com) a recenzentům ukazuje „Podle redcord.com — čeká na ověření“. Produkce ho skryje, dokud ho vlastník neschválí.
+
+| Where | What was added | Source page |
+|---|---|---|
+| `/neurac/` | Co je Neurac (Neuromuscular Activation), čtyři kroky terapie, oblasti využití, čísla o výzkumu od výrobce, definice CNP | `/neurac`, `/applications` |
+| `/vybaveni/` | Sekce „Jak systém Redcord funguje“ | `/redcord-equipment` |
+| `/vybaveni/instalace/` | Požadavky na strop a sady pro výšku stropu u Traineru (120540, 120541) | `/redcord-equipment` |
+| Products | Shrnutí a použití pro Workstation Professional, Axis, Mini; nový záznam **Redcord Trainer** (na redcord.cz není: vlastník potvrdí, zda se prodává) | `/redcord-equipment` |
+| Courses | Náplň Neurac 1 a 3, zkouška CNP; poznámky k názvům Neurac 2 a Redcord Active | `/webinars-and-courses` |
+| Sessions | Webinář 15. 12. 2026, 12.00–13.00, online, zdarma, registrace přes Luma (`announcedSessions`) | `/webinars-and-courses` |
+| Safety | Obsah stránek Technické kontroly a Péče a údržba (kontrola před každým použitím, bezpečnostní testy podle IFU alespoň jednou měsíčně, MDR 2017/745) | `/safety` |
+
+Odpovědi zaznamenané 30. 11. 2026 (Vojtěch Volák):
+
+- [x] Tvrzení: AHAMA je oficiální schválený distributor Redcord AS přes 20 let a tvrzení výrobce smí používat (čísla o výzkumu, „35+ let“, oblasti využití).
+- [x] Kurzy se řídí **českou** strukturou (Neurac 1, Neurac 2 Lower Body / Upper Body / Vibrace, Neurac 3; Redcord Active). Mezinárodní struktura (NEURAC Therapy Basic / Advanced / Pro; NEURAC Exercise Basic / Advanced / NES) zůstává jen pro srovnání: `curriculumComparison` v `apps/redcord-web/src/content/copy.ts`, recenzentům se zobrazuje na `/vzdelavani/neurac/` a `/vzdelavani/treneri/`.
+- [ ] Patří Redcord Trainer do české nabídky? Existují české verze návodů (IFU)? (Zatím nevíme, zeptat se vlastníka později.)
+
 ## Owner decisions to record before production (brief §13)
 
 - [ ] Vztah ke společnosti Redcord AS / globální značce; povolené logo, obrazový materiál a tvrzení

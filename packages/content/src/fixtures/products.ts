@@ -1,5 +1,5 @@
 import type { ProductFamily } from "../types";
-import { src } from "./sources";
+import { fromRedcordCom, src } from "./sources";
 
 const SHOP_EQUIPMENT = "https://obchod.redcord.cz/7-vybaveni";
 const NAV_NOTE =
@@ -11,8 +11,13 @@ export const productFamilies: ProductFamily[] = [
     name: "Redcord Workstation Professional",
     audiences: ["klinika"],
     summary:
-      "Pracovní stanice pro fyzioterapeutická a klinická pracoviště. Konfiguraci a instalaci navrhujeme individuálně.",
-    uses: [],
+      "Kompletní klinická sestava Redcord pro větší kliniky a rehabilitační centra. Na ní se metoda Neurac provádí především. Konfiguraci a instalaci navrhujeme individuálně.",
+    uses: [
+      "Odlehčení těla, aby pacient zvládl pohyb, který by jinak nesvedl",
+      "Cvičení v kontrolovaně labilním prostředí",
+      "Funkční testování podle metody Neurac",
+      "Individuální postup od lehčích cviků k náročnějším",
+    ],
     purchasePath: "consult",
     priceDisplay: "on-request",
     relatedCourseSlugs: ["neurac-1", "neurac-2", "neurac-3"],
@@ -20,7 +25,10 @@ export const productFamilies: ProductFamily[] = [
       alt: "Redcord Workstation Professional na klinickém pracovišti",
       brief: "Instalovaná Workstation v reálné tělocvičně, celý rám, terapeut s pacientem.",
     },
-    source: src("/vybaveni/", "pending", NAV_NOTE),
+    source: fromRedcordCom(
+      "/redcord-equipment",
+      "Popis a použití podle stránek Redcord Equipment a NEURAC (FAQ). Výrobce uvádí nastavitelné nohy rámu; přídavné nohy ke starším modelům ověřuje výrobce podle fotografie.",
+    ),
   },
   {
     slug: "stimula",
@@ -93,13 +101,14 @@ export const productFamilies: ProductFamily[] = [
     slug: "axis",
     name: "Redcord Axis",
     audiences: ["trener"],
-    summary: "Součást řady pro trenéry. Vhodnost a montáž konzultujte s obchodním oddělením.",
-    uses: [],
+    summary:
+      "Doplněk systému Redcord, který k závěsu přidává trojrozměrný a rotační pohyb. Vhodnost a montáž konzultujte s obchodním oddělením.",
+    uses: ["Cvičení s rotací a pohybem ve třech rovinách", "Rozšíření stávající sestavy Redcord"],
     purchasePath: "consult",
     priceDisplay: "on-request",
     relatedCourseSlugs: ["active-intro"],
     media: { alt: "Redcord Axis", brief: "Detail upevnění a použití Axis." },
-    source: src("/vybaveni/", "pending", NAV_NOTE),
+    source: fromRedcordCom("/redcord-equipment"),
   },
   {
     slug: "home-gym",
@@ -130,14 +139,41 @@ export const productFamilies: ProductFamily[] = [
   {
     slug: "mini",
     name: "Redcord Mini",
-    audiences: ["jednotlivec", "klinika"],
-    summary: "Kompaktní zařízení z nabídky AHAMA s.r.o. Dostupnost a cenu ověříte v e-shopu.",
-    uses: [],
+    audiences: ["jednotlivec", "trener", "klinika"],
+    summary:
+      "Menší závěsné řešení pro trénink, skupinová cvičení a domácí pokračování terapie. Dostupnost a cenu ověříte v e-shopu.",
+    uses: [
+      "Trénink a skupinová cvičení ve fitness centrech a studiích",
+      "Domácí cvičení navazující na terapii",
+    ],
     purchasePath: "shop",
     shopUrl: SHOP_EQUIPMENT,
     priceDisplay: "on-request",
     relatedCourseSlugs: [],
     media: { alt: "Redcord Mini", brief: "Redcord Mini v použití, čisté pozadí." },
-    source: src("/", "pending", "Prodej Redcord® Mini uveden mezi službami na úvodní stránce."),
+    source: fromRedcordCom(
+      "/redcord-equipment",
+      "Prodej Redcord® Mini uveden i mezi službami na úvodní stránce redcord.cz. Výrobce doporučuje úchyty nebo lana v rozestupu na šířku ramen uživatele.",
+    ),
+  },
+  {
+    slug: "trainer",
+    name: "Redcord Trainer",
+    audiences: ["klinika", "trener"],
+    summary:
+      "Základní závěsná jednotka systému Redcord pro terapeutické místnosti, posilovny, pohybová studia a navazující cvičební programy.",
+    uses: [
+      "Terapie v ordinaci fyzioterapeuta",
+      "Trénink v posilovně nebo pohybovém studiu",
+      "Navazující cvičební programy po terapii",
+    ],
+    purchasePath: "consult",
+    priceDisplay: "on-request",
+    relatedCourseSlugs: ["neurac-1", "active-intro"],
+    media: { alt: "Redcord Trainer upevněný ke stropu", brief: "Trainer zavěšený ze stropu, terapeut nebo trenér s klientem." },
+    source: fromRedcordCom(
+      "/redcord-equipment",
+      "Na redcord.com je Trainer základní jednotkou nabídky, na stávajícím redcord.cz chybí. Ověřit, zda jej AHAMA dodává. Součástí je sada pro zavěšení do betonového i dřevěného stropu.",
+    ),
   },
 ];

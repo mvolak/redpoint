@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CourseDefinition, CoursePathway } from "@redcord/content";
 import { ArrowLink, ButtonLink, EmptyState, Pill, Section, SectionHeading } from "@redcord/ui";
 import { repo } from "@/lib/content";
-import { SessionCard, SourceBadge } from "./blocks";
+import { ReviewOnly, SessionCard, SourceBadge } from "./blocks";
 
 /** Ordered course ladder with prerequisites made explicit. */
 export function CourseLadder({ courses }: { courses: CourseDefinition[] }) {
@@ -110,5 +110,33 @@ export function RegistrationNote() {
         Dotaz na vzdělávání
       </Link>
     </p>
+  );
+}
+
+/**
+ * Reviewer-only table: Czech course structure (what the site follows) next to the international
+ * one from redcord.com, for comparison. Visitors never see it.
+ */
+export function CurriculumComparison({ rows }: { rows: readonly { cz: string; intl: string }[] }) {
+  return (
+    <ReviewOnly title="Srovnání s mezinárodní osnovou (redcord.com)">
+      <p>Web se řídí českou verzí. Mezinárodní verze je jen pro srovnání.</p>
+      <table className="mt-3 w-full text-left text-sm">
+        <thead>
+          <tr>
+            <th className="py-1 pr-4 font-semibold">Česká verze (web)</th>
+            <th className="py-1 font-semibold">Mezinárodní verze</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.cz} className="border-t border-[#f0d9a0] align-top">
+              <td className="py-1.5 pr-4">{r.cz}</td>
+              <td className="py-1.5">{r.intl}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </ReviewOnly>
   );
 }

@@ -42,6 +42,7 @@ export function formatSessionRange(session: CourseSession): string {
 }
 
 export function formatPrice(price: NonNullable<CourseSession["price"]>): string {
+  if (price.amount === 0) return "Zdarma";
   return new Intl.NumberFormat("cs-CZ", { style: "currency", currency: price.currency, maximumFractionDigits: 0 }).format(
     price.amount,
   );
