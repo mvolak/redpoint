@@ -1,5 +1,5 @@
 import type { CourseSession } from "../types";
-import { illustrative, src } from "./sources";
+import { fromRedcordCom, illustrative, src } from "./sources";
 
 const PROGRAM_2020 = src(
   "/vzdelavani/vzdelavaci-program/",
@@ -46,6 +46,31 @@ export const archivedSessions: CourseSession[] = [
   s2020("2020-ai-pha-may", "active-intro", "2020-05-06", "2020-05-07", "Praha", p(7400, 6660)),
   s2020("2020-aa-hk-sep", "active-advanced", "2020-09-03", "2020-09-04", "Hradec Králové", p(7400, 6660)),
   s2020("2020-ws-3r-jun", "workshop-princip-treti-ruky", "2020-06-18", "2020-06-18", "Praha", p(1200, 1080)),
+];
+
+/**
+ * Real announced sessions from a verified source. Unlike `illustrativeSessions` these are actual
+ * dates, but still "pending" until the owner confirms them, so production hides them.
+ */
+export const announcedSessions: CourseSession[] = [
+  {
+    id: "2026-webinar-navrat-ke-sportu",
+    courseSlug: "webinar-navrat-ke-sportu",
+    start: "2026-12-15T12:00:00+01:00",
+    end: "2026-12-15T13:00:00+01:00",
+    timezone: "Europe/Prague",
+    location: "Online (Zoom)",
+    lecturer: "PhDr. Mgr. Alice Hamáčková Pernicová",
+    language: "cs",
+    status: "scheduled",
+    registrationUrl: "https://luma.com/Neurac_Testing_Return_to_Play",
+    price: { amount: 0, currency: "CZK" },
+    capacitySource: "none",
+    source: fromRedcordCom(
+      "/webinars-and-courses",
+      "Datum, čas, lektorka a registrace přes Luma odpovídají pozvánce Redpoint. Jazyk webináře ověřit.",
+    ),
+  },
 ];
 
 /**

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Section, SectionHeading } from "@redcord/ui";
 import { PageIntro } from "@/components/blocks";
-import { CourseLadder, DownloadList, PathwaySessions } from "@/components/education";
+import { CourseLadder, CurriculumComparison, DownloadList, PathwaySessions } from "@/components/education";
+import { curriculumComparison } from "@/content/copy";
 import { repo } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -25,6 +26,9 @@ export default function TrainerEducationPage() {
         <SectionHeading id="active-title" title="Kurzy Redcord Active" />
         <div className="mt-10">
           <CourseLadder courses={courses} />
+        </div>
+        <div className="mt-8">
+          <CurriculumComparison rows={curriculumComparison.active} />
         </div>
         <div className="mt-10">
           <h3 className="text-xl font-bold">Ke stažení</h3>

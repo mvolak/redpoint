@@ -37,7 +37,9 @@ export function SourceBadge({ source }: { source: SourceMeta }) {
       className="inline-flex items-center rounded-full border border-[#f0d9a0] bg-warn-bg px-2.5 py-0.5 text-xs font-medium text-[#4d3500]"
       title={[source.sourceUrl, source.note].filter(Boolean).join(" — ")}
     >
-      {APPROVAL_LABEL[source.approval]}
+      {source.approval === "pending" && source.sourceUrl.includes("redcord.com")
+        ? "Podle redcord.com — čeká na ověření"
+        : APPROVAL_LABEL[source.approval]}
     </span>
   );
 }

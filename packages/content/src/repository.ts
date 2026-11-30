@@ -8,7 +8,7 @@ import {
   testimonials,
 } from "./fixtures/organisation";
 import { productFamilies } from "./fixtures/products";
-import { archivedSessions, illustrativeSessions } from "./fixtures/sessions";
+import { announcedSessions, archivedSessions, illustrativeSessions } from "./fixtures/sessions";
 import { deriveSessionState } from "./sessions";
 import type {
   ApprovalState,
@@ -99,7 +99,7 @@ export interface FixtureData {
 export const defaultFixtures: FixtureData = {
   products: productFamilies,
   courses,
-  sessions: [...archivedSessions, ...illustrativeSessions],
+  sessions: [...archivedSessions, ...announcedSessions, ...illustrativeSessions],
   departments,
   downloads,
   safetyTopics,

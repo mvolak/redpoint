@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { EmptyState, Section } from "@redcord/ui";
+import { Section } from "@redcord/ui";
 import { Media } from "@/components/Media";
-import { PageIntro, ReviewOnly } from "@/components/blocks";
+import { PageIntro, ReviewOnly, SourceBadge } from "@/components/blocks";
+import { installationCopy as c } from "@/content/copy";
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
@@ -22,18 +23,27 @@ export default function InstallationPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 id="process-title" className="text-section font-bold">
-              Jak instalace probíhá
+              {c.title}
             </h2>
+            <ul className="mt-6 space-y-3 text-lg">
+              {c.requirements.map((r) => (
+                <li key={r} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-muted">{c.heights}</p>
+            <p className="mt-6 text-muted">
+              Konkrétní řešení vždy posoudíme na místě a podle dokumentace výrobce. Zaškolení v bezpečném používání je součástí každé
+              montáže.
+            </p>
             <div className="mt-6">
-              <EmptyState title="Postup instalace doplníme">
-                Schválený popis postupu, požadavků na prostor a příklady instalací zveřejníme po dodání podkladů. Technické požadavky
-                (nosnost, kotvení) uvádíme pouze podle dokumentace výrobce a po konzultaci na místě.
-              </EmptyState>
+              <SourceBadge source={c.source} />
             </div>
             <div className="mt-6">
               <ReviewOnly>
-                Stávající odkaz „Instalace“ vrací chybu 404. Prototyp stránku obnovuje, ale nevymýšlí instalační limity ani postupy —
-                dodá je vlastník.
+                Požadavky na strop a výšky jsou podle výrobce (redcord.com). Postup montáže AHAMA a příklady instalací dodá vlastník.
               </ReviewOnly>
             </div>
           </div>
